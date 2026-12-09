@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Preserve the source's locally archived image assets and exact crops. */
-import { ListeningShelf, PartyExtras } from "./party-extras";
+import { Interview } from "./interview";
+import { ListeningShelf } from "./listening-shelf";
+import { PartyExtras } from "./party-extras";
 import type { CSSProperties } from "react";
 import styles from "./lower-sections.module.css";
 
@@ -58,6 +60,7 @@ export function LowerSections() {
               </div>
             </div>
           </div>
+          <Interview />
           <div className={styles.capabilities}>
             <div className={styles.sectionIntro}>
               <h2 className={styles.heading}>What I bring to the party</h2>

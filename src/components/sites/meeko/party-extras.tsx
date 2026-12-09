@@ -6,12 +6,6 @@ const questions = [
  {title:"What’s your kind of energy?", options:["Relaxed & soulful", "Everybody on the dance floor", "A little of everything", "Help me find my vibe"]},
  {title:"How big is your crew?", options:["Under 50", "50–100", "100–200", "200+", "Still figuring it out"]},
 ];
-export function ListeningShelf(){
- return <section id="mixes" className={styles.section}><div className="site-container"><span className={styles.kicker}>THE LISTENING CORNER</span><h2>A little taste of the good vibes.</h2><p className={styles.intro}>A few sounds for your next celebration. Sample mixes are on their way.</p><div className={styles.mixes}>{["The warm-up", "The dance floor", "The last song"].map((title,i)=><article className={styles.mix} key={title}><div className={styles.vinyl} aria-hidden="true"><span>GV<br/>0{i+1}</span></div><div className={styles.sleeve}><span className={styles.kicker}>SIDE 0{i+1} / DJ GOOD VIBES</span><h3>{title}</h3><p>{["Ease into the evening.","Find your feet. Feel the beat.","Finish on a feeling."][i]}</p><div className={styles.player}><button disabled aria-label={`${title}: audio coming soon`}>▶</button><span>Mix coming soon</span><span>—:—</span></div></div></article>)}</div></div></section>;
- // MP3 handoff: replace these concept titles with supplied track metadata. Add one shared
- // audio element; play/pause and the vinyl animation must follow actual audio events.
- // No audio source, fake progress, or simulated playback until the files are supplied.
-}
 export function PartyExtras(){
  const [step,setStep]=useState(0),[answers,setAnswers]=useState<string[]>(["","",""]),[date,setDate]=useState(""),[place,setPlace]=useState(""),[duration,setDuration]=useState(""),[notes,setNotes]=useState(""),[status,setStatus]=useState("");
  const title=useRef<HTMLHeadingElement>(null);

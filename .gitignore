@@ -14,3 +14,9 @@ npm-debug.log*
 *.[mM][oO][vV]
 *.[wW][eE][bB][mM]
 *.[mM]4[vV]
+
+# Small inline preview for the About section.
+!public/sites/tyler/interview-preview.mp4
+
+# The listening shelf ships only its ten-second excerpts.
+/public/Music for Website/
