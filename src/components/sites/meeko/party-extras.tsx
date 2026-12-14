@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import styles from "./party-extras.module.css";
 const questions = [
- {title:"What are we celebrating?", options:["Wedding", "Birthday or milestone", "School dance", "Community event", "Something else"]},
+ {title:"What are we celebrating?", options:["Wedding", "Birthday or milestone", "School dance", "Community event", "Fundraiser", "Something else"]},
  {title:"What’s your kind of energy?", options:["Relaxed & soulful", "Everybody on the dance floor", "A little of everything", "Help me find my vibe"]},
  {title:"How big is your crew?", options:["Under 50", "50–100", "100–200", "200+", "Still figuring it out"]},
 ];

@@ -1,18 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import styles from "./middle-sections.module.css";
 
-const testimonials = [
-  { name: "Your soundtrack", role: "Music that feels like you", quote: "Your favorite songs and the memories that come with them belong at the heart of your celebration." },
-  { name: "Your people", role: "Good energy for the whole room", quote: "From family favorites to a new discovery, a good night brings everyone into the moment." },
-  { name: "Your celebration", role: "A little personality goes a long way", quote: "Thoughtful details, a light-up bow tie, and a personal touch make the experience feel your own." },
-];
 const processSteps = [
   { title: "Tell me your vision", description: "We start with your date, venue, and the celebration you have in mind. Tell me about your people and the feeling you want to create." },
   { title: "Find your soundtrack", description: "Share your favorites, your must-plays, and the songs you’d rather skip. I’ll shape a set around your taste, with room for requests along the way." },
-  { title: "Plan the details", description: "We work through the timing, sound, and lighting together. Clear communication and a thoughtful setup keep the details in tune with your event." },
+  { title: "Plan the details", description: "We work through your schedule, personalized signs, and unique moments." },
   { title: "Enjoy your people", description: "The plans become a celebration. I bring the music and positive energy so you can enjoy the moments you brought everyone together for." },
 ];
 const statistics = [
@@ -24,10 +19,7 @@ const statistics = [
 ];
 
 export function MiddleSections() {
-  const [selected, setSelected] = useState(1);
   const stack = useRef<HTMLDivElement>(null);
-  const testimonial = testimonials[selected];
-
   useEffect(() => {
     const cards = Array.from(stack.current?.querySelectorAll<HTMLElement>("[data-process-card]") ?? []);
     const desktop = window.matchMedia("(min-width: 1300px)");
@@ -64,32 +56,6 @@ export function MiddleSections() {
 
   return (
     <>
-      <section className={styles.testimonials} aria-label="The Good Vibes approach">
-        <div className={styles.testimonialInner}>
-          <Image src="/sites/meeko/quote.svg" alt="" width={35} height={25} />
-          <div className={styles.testimonialText} aria-live="polite" aria-atomic="true">
-            <p className={styles.quote} key={testimonial.name}>{testimonial.quote}</p>
-            <div className={styles.author}>
-              <h3>{testimonial.name}</h3>
-              <p>{testimonial.role}</p>
-            </div>
-          </div>
-          <div className={styles.avatars} aria-label="Explore the Good Vibes approach">
-            {testimonials.map((person, index) => (
-              <button
-                key={person.name}
-                type="button"
-                className={styles.avatar}
-                aria-label={`Explore ${person.name}`}
-                aria-pressed={selected === index}
-                onClick={() => setSelected(index)}
-              >
-                <Image src={`/sites/tyler/${["record", "headphones", "microphone"][index]}.svg`} alt="" width={80} height={80} />
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
       <section id="process" className={styles.processSection} aria-labelledby="process-heading">
         <div className={styles.container}>
           <div className={styles.processLayout}>
@@ -108,7 +74,7 @@ export function MiddleSections() {
                       <div className={styles.iconCircle}>
                         <Image src={`/sites/tyler/${["microphone", "record", "headphones", "record"][index]}.svg`} alt="" width={48} height={48} />
                       </div>
-                      <span>(0{index + 1})</span>
+
                     </div>
                     <div className={styles.cardText}>
                       <h3>{step.title}</h3>

@@ -2,23 +2,21 @@
 import { Interview } from "./interview";
 import { ListeningShelf } from "./listening-shelf";
 import { PartyExtras } from "./party-extras";
-import type { CSSProperties } from "react";
+
+import { BrandLogo } from "./brand-logo";
 import styles from "./lower-sections.module.css";
 
 const source = "https://www.theknot.com/marketplace/dj-good-vibes-binghamton-ny-2098269";
 const assets = "/sites/meeko/";
-const skills = [
-  { name: "Disco & funk", value: 95, color: "#b9dfff" },
-  { name: "Pop favorites", value: 97, color: "#c8edb3" },
-  { name: "House & dance", value: 85, color: "#bcecec" },
-  { name: "Old-school classics", value: 80, color: "#c5dcff" },
-  { name: "Your must-plays", value: 90, color: "#b8edd5" },
-  { name: "Something new", value: 65, color: "#ffe397" },
-];
-const capabilities = ["Wedding DJ", "Private Parties", "MC Services", "Custom Playlists", "Sound & Lighting", "School Dances", "Community Events"];
-const posts = [
-  { title: "A little light. A lot of personality.", description: "Meet the signature jacket and bow tie that bring an extra spark to the celebration.", category: "Behind the decks", slug: "signature-style", image: "illuminated.jpg", href: "https://www.facebook.com/p/DJ-Good-Vibes-61581679859264/" },
-  { title: "Your people, together in one place.", description: "Good music and a room full of familiar faces. Take a look at DJ Good Vibes in action.", category: "Real celebrations", slug: "celebrations", image: "celebration.jpg", href: "https://www.gigsalad.com/dj_good_vibes_binghamton" },
+const team = [
+  {
+    name: "James Fuentes", role: "Musician", photo: "james.webp",
+    bio: "Hearing Lisa Simpson play “Baker Street” inspired James to pick up the saxophone at age ten. Eighteen years of playing and twenty saxophones later, the bass sax is still his favorite. Around Binghamton, you can hear him play ska with Sum Doubt and acid jazz with The Shuffle.",
+  },
+  {
+    name: "Cassandra Kline", role: "Photographer", photo: "cassandra.webp",
+    bio: "Cassandra got her first film camera in high school and studied film photography in college. A cosplay shoot for her sister’s friends helped turn her digital photography hobby into professional work. What she loves about taking pictures is the chance to slow down and choose what to capture.",
+  },
 ];
 
 function AvailabilityBadge({ footer = false }: { footer?: boolean }) {
@@ -48,69 +46,73 @@ export function LowerSections() {
                 <p>I’m Tyler, also known as Ty and DJ Good Vibes, based in Binghamton, New York. Music has always been a big part of my life, from disco and funk at family parties to discovering house music behind the decks.</p>
                 <p>That love of music became a way to share positive energy. Whether it’s a wedding or a birthday, I’m here to make it personal, get people together, and give everyone a reason to smile and dance.</p>
               </div>
-              <div className={styles.skills}>
-                {skills.map((skill) => (
-                  <div className={styles.skill} key={skill.name}>
-                    <div className={styles.skillLabel}><span>{skill.name}</span><span aria-hidden="true">♪</span></div>
-                    <div className={styles.skillTrack} aria-hidden="true">
-                      <span style={{ "--skill-value": `${skill.value}%`, "--skill-color": skill.color } as CSSProperties} />
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
           </div>
           <Interview />
-          <div className={styles.capabilities}>
-            <div className={styles.sectionIntro}>
-              <h2 className={styles.heading}>What I bring to the party</h2>
-              <p>Music and a personal touch for your <strong>favorite people</strong> and <strong>big moments</strong>. Let’s find the right mix for your event.</p>
-            </div>
-            <ul className={styles.capabilityList}>
-              {capabilities.map((name, index) => <li key={name}><img src={`/sites/tyler/${["record", "headphones", "microphone"][index % 3]}.svg`} width="24" height="24" alt="" /><h3>{name}</h3></li>)}
-            </ul>
-          </div>
         </div>
       </section>
       <ListeningShelf />
-      <section id="moments" className={styles.blog} aria-labelledby="blog-heading">
-        <div className={`site-container ${styles.blogInner}`}>
-          <div className={styles.sectionIntro}>
-            <h2 id="blog-heading" className={styles.heading}>A little more good vibes</h2>
-            <p>A few glimpses of the <strong>music</strong>, the <strong>people</strong>, and the <strong>personality</strong> behind DJ Good Vibes.</p>
-          </div>
-          <div className={styles.blogCards}>
-            {posts.map((post) => (
-              <a href={post.href} className={styles.post} key={post.slug}>
-                <div className={styles.postImage}><img src={`/sites/tyler/${post.image}`} width="2400" height="1590" alt={post.title} loading="lazy" /><span aria-hidden="true">↗</span></div>
-                <div className={styles.postContent}>
-                  <div className={styles.postText}><h3>{post.title}</h3><p>{post.description}</p></div>
-                  <div className={styles.postMeta}><span>DJ Good Vibes</span><span aria-hidden="true" /><span>{post.category}</span></div>
+      <section id="team" className={styles.team} aria-labelledby="team-heading">
+        <div className={`site-container ${styles.teamInner}`} id="moments">
+          <h2 id="team-heading" className={styles.heading}>Meet the team</h2>
+          <div className={styles.teamCards}>
+            {[...team, team[1]].map((member, index) => (
+              <article key={index} className={styles.profile}>
+                <img src={`/sites/tyler/${member.photo}`} alt={member.name} loading="lazy" decoding="async" />
+                <div className={styles.profileCopy}>
+                  <span>{member.role}</span>
+                  <h3>{member.name}</h3>
+                  <p>{member.bio}</p>
                 </div>
-              </a>
+              </article>
             ))}
           </div>
-          <a className="site-button" href={source}>Plan Your Celebration</a>
         </div>
       </section>
       <PartyExtras />
       <footer id="contact" className={styles.footer}>
         <div className={`site-container ${styles.footerInner}`}>
           <AvailabilityBadge footer />
-          <div className={styles.footerMain}>
-            <img className={styles.speech} src={`${assets}speech-bubble.svg`} width="79" height="61" alt="" />
-            <div className={styles.footerText}>
-              <h2>Let&apos;s talk about your party.</h2>
-              <p>Got a date in mind? Tell me what you’re celebrating. Let&apos;s bring your people together with music that feels like you.</p>
+          <div className={styles.footerGrid}>
+            <div className={styles.identity}>
+              <BrandLogo large />
+              <p>DJ Good Vibes brings music, lighting, and live sax to celebrations in and around Binghamton.</p>
+              <a className="site-button" href="#your-vibe">Plan your event</a>
             </div>
-            <div className={styles.contactButton}>
-              <a className="site-button" href={source}>Get in Touch</a>
-              <div className={styles.annotation} aria-hidden="true"><img src={`${assets}curved-arrow.svg`} width="43" height="36" alt="" /><span>and bring the<br />good vibes</span></div>
+            <nav aria-label="Services">
+              <h3>Services</h3>
+              <a href="#weddings">Wedding DJ</a>
+              <a href="#parties">Private parties</a>
+              <a href="#school">School dances</a>
+              <a href="#community">Community events &amp; fundraisers</a>
+              <a href="#process">MC, sound &amp; lighting</a>
+              <a href="#team">Live sax &amp; photography</a>
+              <a href="#mixes">Custom mixes</a>
+            </nav>
+            <nav aria-label="Reviews and trust">
+              <h3>Reviews &amp; trust</h3>
+              <a href="#reviews">Client reviews</a>
+              <a href="https://maps.google.com/?cid=2830253966827909521">Google reviews ↗</a>
+              <a href={source}>The Knot ↗</a>
+            </nav>
+            <nav aria-label="Social and directories">
+              <h3>Social &amp; directories</h3>
+              <a href="https://www.instagram.com/dj_goodvibesny/">Instagram</a>
+              <a href="https://www.facebook.com/p/DJ-Good-Vibes-61581679859264/">Facebook</a>
+              <a href="https://linktr.ee/djgoodvibesny">Linktree</a>
+              <a href="https://www.gigsalad.com/dj_good_vibes_binghamton">GigSalad</a>
+            </nav>
+            <div>
+              <h3>Contact us</h3>
+              <a href="tel:+16077593232">(607) 759-3232</a>
+              <a href="mailto:djgoodvibesny@outlook.com">djgoodvibesny@outlook.com</a>
+              <p>Binghamton, NY</p>
+              <p>Serving venues within about two hours of Binghamton. Ask about travel farther afield.</p>
             </div>
           </div>
           <div className={styles.copyright}>
-            <p>© DJ Good Vibes. Binghamton, NY.</p>
-            <nav aria-label="Footer navigation"><a href="https://linktr.ee/djgoodvibesny">All My Links</a><a href="#about">About Me</a></nav>
+            <p>© DJ Good Vibes</p>
+            <nav aria-label="Footer navigation"><a href="#about">About Tyler</a><a href="#team">Meet the team</a><a href="#hero-title">Back to top ↑</a></nav>
           </div>
         </div>
       </footer>

@@ -1,0 +1,47 @@
+.mark {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  width: 94px;
+  aspect-ratio: 94 / 80;
+}
+.mark[data-large="true"] { width: 150px; }
+.portrait {
+  position: absolute;
+  inset: 0;
+  background: url("/sites/tyler/brand-portrait.webp") center / contain no-repeat;
+}
+.meters {
+  position: absolute;
+  inset: 23% 0 15%;
+  display: flex;
+  align-items: end;
+  gap: 3%;
+}
+.meters i {
+  flex: 1;
+  height: 100%;
+  transform-origin: bottom;
+  transform: scaleY(.48);
+  background: repeating-linear-gradient(to top, var(--bar-color) 0 4px, transparent 4px 6px);
+}
+.meters i:nth-child(6n + 1) { --bar-color: #7656da; }
+.meters i:nth-child(6n + 2) { --bar-color: #3479da; }
+.meters i:nth-child(6n + 3) { --bar-color: #0b9a9d; }
+.meters i:nth-child(6n + 4) { --bar-color: #edac26; }
+.meters i:nth-child(6n + 5) { --bar-color: #eb6e3c; }
+.meters i:nth-child(6n) { --bar-color: #d74588; }
+.meters i:nth-child(2n) { --low: .34; --high: .86; --tempo: 1.24s; transform: scaleY(.7); }
+.meters i:nth-child(3n) { --low: .52; --high: 1; --tempo: .93s; }
+.meters i:nth-child(4n) { --offset: -.82s; }
+.meters i:nth-child(3n + 1) { --offset: -.38s; }
+.mark[data-large="true"] .meters i { background-image: repeating-linear-gradient(to top, var(--bar-color) 0 6px, transparent 6px 9px); }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait { animation: tieColors 6s linear infinite; }
+  .meters i { animation: bounce var(--tempo, 1.08s) ease-in-out var(--offset, -.13s) infinite alternate; }
+}
+@keyframes tieColors { to { filter: hue-rotate(360deg); } }
+@keyframes bounce {
+  from { transform: scaleY(var(--low, .22)); }
+  to { transform: scaleY(var(--high, .75)); }
+}

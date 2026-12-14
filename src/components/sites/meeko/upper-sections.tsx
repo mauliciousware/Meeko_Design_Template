@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { DJScroll } from "./dj-scroll";
+
+import { BrandLogo } from "./brand-logo";
 import styles from "./upper-sections.module.css";
 
 const origin = "https://www.theknot.com/marketplace/dj-good-vibes-binghamton-ny-2098269";
-const navigation = [["Home", "/"], ["Events", "#works"], ["The Process", "#process"], ["About Tyler", "#about"], ["Good Vibes", "#moments"], ["Contact", "#contact"]];
+const navigation = [["Home", "/"], ["Events", "#works"], ["The Process", "#process"], ["About Tyler", "#about"], ["Team", "#team"], ["Contact", "#contact"]];
 const information = [
   { title: "Your Event", text: "Your people. Your music. Your night.", icon: "record", href: "#works" },
   { title: "Meet Tyler", text: "The person behind the good vibes.", icon: "headphones", href: "#about" },
@@ -25,6 +26,7 @@ function Artwork({ name, width, height, className = "" }: {name: string; width: 
 }
 
 export function UpperSections() {
+  const [paused, setPaused] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
   const info = useRef<HTMLDivElement>(null);
@@ -74,9 +76,21 @@ export function UpperSections() {
     {menuOpen && <div className={styles.backdrop} onClick={() => setMenuOpen(false)} />}
     <header ref={header} className={styles.header}>
       <div className={styles.navbar}>
-        <Link href="/" aria-label="Tyler home"><span className={styles.wordmark}>Tyler.</span></Link>
+        <Link href="/" aria-label="DJ Good Vibes home"><BrandLogo /></Link>
         <nav aria-label="Main navigation" className={styles.desktopNav}>{navigation.map(([name, href]) => <a key={name} href={href}><span>{name}</span></a>)}</nav>
-        <div className={styles.socials}>{[["record", "https://linktr.ee/djgoodvibesny", "All DJ Good Vibes links"], ["headphones", "https://www.gigsalad.com/dj_good_vibes_binghamton", "GigSalad"], ["microphone", "https://www.facebook.com/p/DJ-Good-Vibes-61581679859264/", "Facebook"]].map(([name, href, label]) => <a href={href} key={name} aria-label={label}><Artwork name={name} width={18} height={18} /></a>)}</div>
+        <div className={styles.socials}>
+          <a href="https://linktr.ee/djgoodvibesny" aria-label="Linktree">
+            <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" stroke="#147742" strokeWidth="3.3">
+              <path d="M12 1v9M4 3l16 14M20 3 4 17M1 10h22M12 16v7" />
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/p/DJ-Good-Vibes-61581679859264/" aria-label="Facebook">
+            <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="12" fill="#0866ff" />
+              <path fill="white" d="M10 24v-9H7v-3.5h3V9q0-5 5-5h2.5v3.5h-2q-1.5 0-1.5 1.8v2.2h3.5L17 15h-3v9Z" />
+            </svg>
+          </a>
+        </div>
         <button ref={menuButton} type="button" className={styles.menuButton} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}><span className={menuOpen ? styles.menuClose : ""}><i /><i /></span></button>
       </div>
       {menuOpen && <nav ref={mobileNav} id="mobile-navigation" className={styles.mobileNav} aria-label="Mobile navigation">{navigation.map(([name, href]) => <a key={name} href={href} onClick={() => setMenuOpen(false)}>{name}</a>)}</nav>}
@@ -102,13 +116,23 @@ export function UpperSections() {
         </article>)}
       </div>
     </section>
-    <DJScroll />
+
     <section className={styles.portfolio} id="works" aria-labelledby="works-title">
       <div className="site-container">
         <div className={styles.sectionIntro}><h2 id="works-title">Good times, your way</h2><p>A personal soundtrack for your <strong>wedding</strong>, <strong>party</strong>, or <strong>celebration</strong>. Let’s make it one to remember.</p></div>
-        <div ref={stack} className={styles.projectStack}>{projects.map(project => <article className={styles.project} key={project.slug}>
+        <div ref={stack} className={styles.projectStack}>{projects.map((project, index) => <article id={project.slug} className={styles.project} key={project.slug}>
           <div className={styles.projectCopy}><h2>{project.title}</h2><p className={styles.category}>{project.category}</p><p className={styles.description}>{project.text}</p><a className="site-button" href={origin}>Plan Your Event</a></div>
-          <a className={styles.projectImage} href={origin}><Image src={`/sites/tyler/${project.asset}.jpg`} alt={project.alt} width={1200} height={880} sizes="(min-width:1300px) 600px, (min-width:810px) 1000px, 100vw" /></a>
+          <div className={styles.deck} data-paused={paused}>
+            <a className={styles.projectImage} href={origin} aria-label={`Plan your event · ${project.title}`}>
+              {[0, 1, 2].map(offset => {
+                const photo = projects[(index + offset) % projects.length];
+                return <Image key={photo.asset} src={`/sites/tyler/${photo.asset}.jpg`} alt={photo.alt}
+                  width={1200} height={880} sizes="(min-width:1300px) 540px, (min-width:810px) 880px, 85vw" />;
+              })}
+            </a>
+            <button type="button" aria-label={paused ? "Resume event slideshows" : "Pause event slideshows"}
+              onClick={() => setPaused(value => !value)}>{paused ? "▶" : "Ⅱ"}</button>
+          </div>
         </article>)}</div>
         <div className={styles.more}><p>Have something to celebrate?</p><a className="site-button" href={origin}>Let’s Talk Music</a></div>
       </div>
