@@ -12,7 +12,6 @@
 .portrait { position: relative; width: 100%; aspect-ratio: 1; flex: none; }
 .portraitPhoto { display: block; width: 100%; height: 100%; object-fit: cover; mask: url("/sites/meeko/about-mask.svg") center / cover no-repeat; }
 .portraitOutline { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.tape { display: none; position: absolute; width: 247px; height: 62px; top: -33px; left: 167px; }
 .availability { position: absolute; display: grid; place-items: center; width: 106px; height: 106px; border: 1px solid #1d1d1d; border-radius: 50%; background: #d0ebff; bottom: 30px; left: 30px; color: #1d1d1d; transition: transform 200ms ease; }
 .availability:hover { transform: scale(1.04); }
 .circularText { width: 80px; height: 80px; animation: circle 30s linear infinite; }
@@ -27,7 +26,6 @@
   .aboutInner { padding-bottom: 140px; }
   .aboutColumns { align-items: flex-start; gap: 50px; }
   .portrait { width: 560px; max-width: 100%; }
-  .tape { display: block; }
   .availability { width: 132px; height: 132px; }
   .circularText { width: 100px; height: 100px; }
   .envelope { width: 28px; height: 19px; }

@@ -7,6 +7,8 @@ import { BrandLogo } from "./brand-logo";
 import styles from "./lower-sections.module.css";
 
 const source = "https://www.theknot.com/marketplace/dj-good-vibes-binghamton-ny-2098269";
+const calendar = process.env.OUTLOOK_CALENDAR_URL;
+const availability = calendar || "mailto:djgoodvibesny@outlook.com?subject=Event%20availability&body=Event%20date%3A%20%0AVenue%3A%20";
 const assets = "/sites/meeko/";
 const team = [
   {
@@ -17,11 +19,15 @@ const team = [
     name: "Cassandra Kline", role: "Photographer", photo: "cassandra.webp",
     bio: "Cassandra got her first film camera in high school and studied film photography in college. A cosplay shoot for her sister’s friends helped turn her digital photography hobby into professional work. What she loves about taking pictures is the chance to slow down and choose what to capture.",
   },
+  {
+    name: "Travis Ketzak", role: "Filmmaker", photo: "travis.webp",
+    bio: "Travis Ketzak is an Upstate New York-based filmmaker specializing in shooting and editing wedding films, social media reels, and video marketing packages. He also writes, directs, shoots, edits, and produces feature and short narrative and documentary films.",
+  },
 ];
 
 function AvailabilityBadge({ footer = false }: { footer?: boolean }) {
   return (
-    <a className={`${styles.availability} ${footer ? styles.footerAvailability : ""}`} href={source} aria-label="Ask about your event date">
+    <a className={`${styles.availability} ${footer ? styles.footerAvailability : ""}`} href={availability} aria-label={calendar ? "Check event availability" : "Email Tyler about your event date"}>
       <img className={styles.circularText} src="/sites/tyler/availability-text.svg" width="100" height="100" alt="" />
       <img className={styles.envelope} src={`${assets}envelope.svg`} width="28" height="19" alt="" />
     </a>
@@ -35,9 +41,8 @@ export function LowerSections() {
         <div className={`site-container ${styles.aboutInner}`}>
           <div className={styles.aboutColumns}>
             <div className={styles.portrait}>
-              <img className={styles.portraitPhoto} src="/sites/tyler/portrait.png" width="1120" height="1120" alt="Tyler, known as DJ Good Vibes, in his illuminated bow tie" loading="lazy" />
+              <img className={styles.portraitPhoto} src="/sites/tyler/about-tyler.webp" width="1120" height="1120" alt="Tyler in a white jacket and blue bow tie, holding a microphone" loading="lazy" />
               <img className={styles.portraitOutline} src={`${assets}about-decoration.svg`} width="600" height="600" alt="" />
-              <img className={styles.tape} src={`${assets}tape.svg`} width="247" height="62" alt="" />
               <AvailabilityBadge />
             </div>
             <div className={styles.aboutContent}>
@@ -56,8 +61,8 @@ export function LowerSections() {
         <div className={`site-container ${styles.teamInner}`} id="moments">
           <h2 id="team-heading" className={styles.heading}>Meet the team</h2>
           <div className={styles.teamCards}>
-            {[...team, team[1]].map((member, index) => (
-              <article key={index} className={styles.profile}>
+            {team.map(member => (
+              <article key={member.name} className={styles.profile}>
                 <img src={`/sites/tyler/${member.photo}`} alt={member.name} loading="lazy" decoding="async" />
                 <div className={styles.profileCopy}>
                   <span>{member.role}</span>
@@ -69,7 +74,7 @@ export function LowerSections() {
           </div>
         </div>
       </section>
-      <PartyExtras />
+      <PartyExtras availability={availability} hasCalendar={Boolean(calendar)} />
       <footer id="contact" className={styles.footer}>
         <div className={`site-container ${styles.footerInner}`}>
           <AvailabilityBadge footer />
@@ -84,9 +89,12 @@ export function LowerSections() {
               <a href="#weddings">Wedding DJ</a>
               <a href="#parties">Private parties</a>
               <a href="#school">School dances</a>
-              <a href="#community">Community events &amp; fundraisers</a>
+              <a href="#community">Community events</a>
+              <a href="#fundraisers">Fundraisers</a>
               <a href="#process">MC, sound &amp; lighting</a>
-              <a href="#team">Live sax &amp; photography</a>
+              <a href="#team">Live Sax</a>
+              <a href="#team">Photography</a>
+              <a href="#team">Videography</a>
               <a href="#mixes">Custom mixes</a>
             </nav>
             <nav aria-label="Reviews and trust">
@@ -94,6 +102,7 @@ export function LowerSections() {
               <a href="#reviews">Client reviews</a>
               <a href="https://maps.google.com/?cid=2830253966827909521">Google reviews ↗</a>
               <a href={source}>The Knot ↗</a>
+              <a href="https://www.bbb.org/us/ny/chenango-forks/profile/djs/dj-good-vibes-0041-236031467">Better Business Bureau ↗</a>
             </nav>
             <nav aria-label="Social and directories">
               <h3>Social &amp; directories</h3>

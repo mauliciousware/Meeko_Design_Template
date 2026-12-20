@@ -7,7 +7,7 @@ import Link from "next/link";
 import { BrandLogo } from "./brand-logo";
 import styles from "./upper-sections.module.css";
 
-const origin = "https://www.theknot.com/marketplace/dj-good-vibes-binghamton-ny-2098269";
+const knotProfile = "https://www.theknot.com/marketplace/dj-good-vibes-binghamton-ny-2098269";
 const navigation = [["Home", "/"], ["Events", "#works"], ["The Process", "#process"], ["About Tyler", "#about"], ["Team", "#team"], ["Contact", "#contact"]];
 const information = [
   { title: "Your Event", text: "Your people. Your music. Your night.", icon: "record", href: "#works" },
@@ -15,10 +15,56 @@ const information = [
   { title: "Let’s Talk", text: "Let’s make your celebration happen.", icon: "microphone", href: "#contact" },
 ];
 const projects = [
-  { title: "Wedding celebrations", slug: "weddings", asset: "celebration", category: "Your day, your soundtrack", text: "From the first song to the last dance, let’s make the music feel like you. Share your favorites and we’ll plan a celebration with your people at its heart.", alt: "Guests gathered at a DJ Good Vibes celebration" },
-  { title: "Private parties", slug: "parties", asset: "party", category: "Birthdays & milestones", text: "A birthday, a milestone, or a reason to get everyone together. Bring your favorite people and I’ll bring a set shaped around the occasion.", alt: "A private birthday celebration with DJ Good Vibes" },
-  { title: "School dances", slug: "school", asset: "school", category: "Music & positive energy", text: "A room full of friends and a soundtrack to match. Thoughtful planning, quality sound, and music chosen for your crowd make the night feel special.", alt: "School dance setup by DJ Good Vibes" },
-  { title: "Community events", slug: "community", asset: "community", category: "Good music, shared moments", text: "Bring the community together through music. From fundraisers to local celebrations, I help set the scene with sound, lighting, and a personal touch.", alt: "Community fundraiser for veterans with DJ Good Vibes" },
+  {
+    title: "Wedding celebrations", slug: "weddings", category: "Your day, your soundtrack",
+    text: "From the first song to the last dance, let’s make the music feel like you. Share your favorites and we’ll plan a celebration with your people at its heart.",
+    photos: [
+      { file: "wedding-1.webp", alt: "Guests dancing under strings of lights" },
+      { file: "wedding-2.webp", alt: "A crowded wedding reception dance floor" },
+      { file: "wedding-3.webp", alt: "Hands in the air at a wedding reception" },
+      { file: "wedding-4.webp", alt: "A first dance dip in front of the DJ booth" },
+    ],
+  },
+  {
+    title: "Private parties", slug: "parties", category: "Birthdays & milestones",
+    text: "A birthday, a milestone, or a reason to get everyone together. Bring your favorite people and I’ll bring a set shaped around the occasion.",
+    photos: [
+      { file: "private-4.webp", alt: "Guests celebrating a 60th birthday" },
+      { file: "private-2.webp", alt: "Backyard celebration viewed from the porch" },
+      { file: "private-3.webp", alt: "Colorful lights on the party dance floor" },
+      { file: "private-1.webp", alt: "Friends gathered under string lights" },
+    ],
+  },
+  {
+    title: "School dances", slug: "school", category: "Music & positive energy",
+    text: "A room full of friends and a soundtrack to match. Thoughtful planning, quality sound, and music chosen for your crowd make the night feel special.",
+    photos: [
+      { file: "school-1.webp", alt: "Students dancing in a purple-lit gym" },
+      { file: "school-2.webp", alt: "Dance floor under red lights" },
+      { file: "school-3.webp", alt: "DJ Good Vibes booth under blue lights" },
+      { file: "school-4.webp", alt: "Tyler mixing music at a school dance" },
+    ],
+  },
+  {
+    title: "Community events", slug: "community", category: "Good music, shared moments",
+    text: "Bring the community together through music. From fundraisers to local celebrations, I help set the scene with sound, lighting, and a personal touch.",
+    photos: [
+      { file: "community-3.webp", alt: "Tyler at his outdoor DJ booth" },
+      { file: "community-2.webp", alt: "Outdoor stage beside a community gathering" },
+      { file: "community-1.webp", alt: "Community fair in a gym" },
+      { file: "community-4.webp", alt: "Families visiting tents at an outdoor fair" },
+    ],
+  },
+  {
+    title: "Fundraisers", slug: "fundraisers", category: "Music for your cause",
+    text: "From the first welcome to the final thank-you, I’ll work with your organizers to fit the music around speakers, raffles, and announcements.",
+    photos: [
+      { file: "fundraisers-2.webp", alt: "Fundraiser guests in a banquet hall" },
+      { file: "fundraisers-1.webp", alt: "Musicians performing at a fundraiser" },
+      { file: "fundraisers-4.webp", alt: "Group photo at a holiday fundraiser" },
+      { file: "fundraisers-3.webp", alt: "Fundraiser tables seen from the DJ booth" },
+    ],
+  },
 ];
 
 function Artwork({ name, width, height, className = "" }: {name: string; width: number; height: number; className?: string}) {
@@ -97,8 +143,11 @@ export function UpperSections() {
     </header>
     <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.heroInner}>
-        <h1 id="hero-title"><span className={styles.firstLine}><span className={styles.hello}>Hello!</span><span className={styles.portrait}>{["portrait.png", "illuminated.jpg", "portrait.png"].map((photo, n) => <Image key={n} src={`/sites/tyler/${photo}`} alt="" width={105} height={105} priority />)}</span><span>I&apos;m Tyler,</span></span><span className={styles.secondLine}>your good-vibes DJ.</span></h1>
+        <h1 id="hero-title"><span className={styles.firstLine}><span className={styles.hello}>Hello!</span><span className={styles.portrait}>{["ty1.webp", "ty2.webp", "ty4.webp"].map((photo, n) => <Image key={n} src={`/sites/tyler/${photo}`} alt="" width={105} height={105} priority />)}</span><span>I&apos;m Tyler,</span></span><span className={styles.secondLine}>your good-vibes DJ.</span></h1>
         <p>I bring <strong>good music</strong>, <strong>positive energy</strong>, and a <strong>personal touch</strong> to weddings, parties, and celebrations in Binghamton, New York.</p>
+        <a href={knotProfile} className={styles.knotBadge}>
+          <Image src="/sites/tyler/the-knot.png" alt="As seen on The Knot" width={120} height={105} unoptimized />
+        </a>
         <div className={styles.development} aria-hidden="true"><span>Good Music</span><Artwork name="sparkle" width={33} height={40} /><Artwork name="motion-lines" width={17} height={22} /></div>
         <Artwork name="headphones" width={76} height={76} className={styles.pen} />
         <Artwork name="microphone" width={46} height={74} className={styles.drink} />
@@ -120,21 +169,20 @@ export function UpperSections() {
     <section className={styles.portfolio} id="works" aria-labelledby="works-title">
       <div className="site-container">
         <div className={styles.sectionIntro}><h2 id="works-title">Good times, your way</h2><p>A personal soundtrack for your <strong>wedding</strong>, <strong>party</strong>, or <strong>celebration</strong>. Let’s make it one to remember.</p></div>
-        <div ref={stack} className={styles.projectStack}>{projects.map((project, index) => <article id={project.slug} className={styles.project} key={project.slug}>
-          <div className={styles.projectCopy}><h2>{project.title}</h2><p className={styles.category}>{project.category}</p><p className={styles.description}>{project.text}</p><a className="site-button" href={origin}>Plan Your Event</a></div>
+        <div ref={stack} className={styles.projectStack}>{projects.map(project => <article id={project.slug} className={styles.project} key={project.slug}>
+          <div className={styles.projectCopy}><h2>{project.title}</h2><p className={styles.category}>{project.category}</p><p className={styles.description}>{project.text}</p><a className="site-button" href="#your-vibe">Plan Your Event</a></div>
           <div className={styles.deck} data-paused={paused}>
-            <a className={styles.projectImage} href={origin} aria-label={`Plan your event · ${project.title}`}>
-              {[0, 1, 2].map(offset => {
-                const photo = projects[(index + offset) % projects.length];
-                return <Image key={photo.asset} src={`/sites/tyler/${photo.asset}.jpg`} alt={photo.alt}
-                  width={1200} height={880} sizes="(min-width:1300px) 540px, (min-width:810px) 880px, 85vw" />;
-              })}
+            <a className={styles.projectImage} href="#your-vibe" aria-label={`Plan your event · ${project.title}`}>
+              {project.photos.map(photo => (
+                <Image key={photo.file} src={`/sites/tyler/${photo.file}`} alt={photo.alt}
+                  width={1200} height={880} sizes="(min-width:1300px) 540px, (min-width:810px) 880px, 85vw" />
+              ))}
             </a>
             <button type="button" aria-label={paused ? "Resume event slideshows" : "Pause event slideshows"}
               onClick={() => setPaused(value => !value)}>{paused ? "▶" : "Ⅱ"}</button>
           </div>
         </article>)}</div>
-        <div className={styles.more}><p>Have something to celebrate?</p><a className="site-button" href={origin}>Let’s Talk Music</a></div>
+        <div className={styles.more}><p>Have something to celebrate?</p><a className="site-button" href="#your-vibe">Let’s Talk Music</a></div>
       </div>
     </section>
   </>;

@@ -50,7 +50,7 @@
 .sectionIntro p { font-size:24px; line-height:1.45; font-weight:350; margin-top:15px; }
 .projectStack { display:flex; flex-direction:column; gap:40px; }
 .project { display:flex; align-items:center; gap:120px; padding:60px; border:1px solid var(--ink); border-radius:20px; background:white; position:sticky; top:130px; transform:scale(var(--card-scale,1)); transform-origin:top center; }
-.project:nth-child(2) {top:160px} .project:nth-child(3){top:190px} .project:nth-child(4){top:220px}
+.project:nth-child(2) {top:160px} .project:nth-child(3){top:190px} .project:nth-child(4){top:220px} .project:nth-child(5){top:250px}
 .projectCopy { flex:1; min-width:0; }
 .projectCopy h2 { font-size:38px; line-height:1.175; letter-spacing:-.03em; }
 .category { font-size:15px; text-transform:uppercase; line-height:1.4; font-weight:475; margin-top:15px; }
@@ -135,16 +135,17 @@
   border: 1px solid var(--ink);
   border-radius: 16px;
   box-shadow: 0 4px 10px #17233120;
-  animation: shuffle 12s linear infinite;
+  animation: shuffle 16s linear infinite;
 }
-.projectImage img:nth-child(2) { animation-delay: -8s; }
-.projectImage img:nth-child(3) { animation-delay: -4s; }
+.projectImage img:nth-child(2) { animation-delay: -12s; }
+.projectImage img:nth-child(3) { animation-delay: -8s; }
+.projectImage img:nth-child(4) { animation-delay: -4s; }
 @keyframes shuffle {
-  0%, 26% { z-index: 3; transform: none; animation-timing-function: ease-in-out; }
-  29.5% { z-index: 3; transform: translate(17%, -8%) rotate(10deg); }
-  29.6% { z-index: 1; transform: translate(17%, -8%) rotate(10deg); animation-timing-function: ease-out; }
-  33.333%, 59.333% { z-index: 1; transform: rotate(5deg) scale(.97); animation-timing-function: ease-in-out; }
-  66.667%, 92.667% { z-index: 2; transform: rotate(-4deg) scale(.985); animation-timing-function: ease-in-out; }
+  0%, 19.5% { z-index: 3; transform: none; animation-timing-function: ease-in-out; }
+  22% { z-index: 3; transform: translate(17%, -8%) rotate(10deg); }
+  22.1% { z-index: 1; transform: translate(17%, -8%) rotate(10deg); animation-timing-function: ease-out; }
+  25%, 69.5% { z-index: 1; transform: rotate(5deg) scale(.97); animation-timing-function: ease-in-out; }
+  75%, 94.5% { z-index: 2; transform: rotate(-4deg) scale(.985); animation-timing-function: ease-in-out; }
   100% { z-index: 3; transform: none; }
 }
 .deck button {
@@ -173,3 +174,22 @@
   .socials { display: flex; margin-left: auto; margin-right: 10px; }
 }
 .portfolio { overflow-x: clip; }
+
+.knotBadge { display:inline-block; margin-top:28px; vertical-align:top; }
+.knotBadge img { display:block; width:clamp(100px, 10vw, 128px); height:auto; }
+/* Follow the supplied badge outline so its white corners blend into the hero. */
+.knotBadge img {
+  mix-blend-mode: multiply;
+}
+@supports (clip-path: shape(from 36% 2%, line to 76% 7%, close)) {
+  .knotBadge img {
+    mix-blend-mode: normal;
+    clip-path: shape(from 36% 2%, curve to 76% 7% with 50% 12% / 62% 14%,
+      curve to 96% 39% with 77% 23% / 85% 33%,
+      curve to 86% 83% with 87% 47% / 80% 64%,
+      curve to 44% 100% with 68% 81% / 52% 88%,
+      curve to 12% 74% with 37% 85% / 26% 76%,
+      curve to 9% 29% with 17% 56% / 18% 44%,
+      curve to 36% 2% with 23% 27% / 32% 17%, close);
+  }
+}
