@@ -1,5 +1,6 @@
 "use client";
 import { type FormEvent, useRef, useState } from "react";
+import { ServiceMap } from "./service-map";
 import styles from "./party-extras.module.css";
 const counties = [
   "Broome", "Cayuga", "Chemung", "Chenango", "Cortland",
@@ -116,61 +117,7 @@ export function PartyExtras({ availability }: { availability: string }) {
               Tell me where the party is ↗
             </a>
           </div>
-          <figure className={styles.map}>
-            <svg
-              viewBox="0 0 480 420"
-              role="img"
-              aria-label="Illustrative 100-mile circle centered on Binghamton; actual travel depends on route"
-            >
-              <path
-                d="M0 135Q100 70 210 150T480 100M90 0Q180 160 70 420M390 0Q290 160 410 420M0 310Q180 210 480 320"
-                stroke="#a5bdc8"
-                strokeWidth="2"
-                fill="none"
-              />
-              <g fill="none" stroke="#6f9aad">
-                {[150, 137, 124, 111].map((r) => (
-                  <circle key={r} cx="240" cy="210" r={r} />
-                ))}
-              </g>
-              <circle cx="240" cy="210" r="150" fill="#b9dfff" opacity=".4" />
-              <g className={styles.mapNotes} fill="#456b7b" fontSize="28">
-                <text x="160" y="160">
-                  ♪
-                </text>
-                <text x="310" y="220">
-                  ♫
-                </text>
-                <text x="190" y="300">
-                  ♪
-                </text>
-              </g>
-              <circle
-                cx="240"
-                cy="210"
-                r="13"
-                fill="#ffe397"
-                stroke="#1d1d1d"
-              />
-              <circle cx="240" cy="210" r="4" fill="#1d1d1d" />
-              <text
-                x="240"
-                y="248"
-                textAnchor="middle"
-                fontSize="18"
-                fontWeight="600"
-              >
-                Binghamton, NY
-              </text>
-              <text x="240" y="390" textAnchor="middle" fontSize="12">
-                100-MILE RADIUS / ILLUSTRATIVE
-              </text>
-            </svg>
-            <figcaption>
-              Travel time varies by route. Circle is a guide, not a driving-time
-              boundary.
-            </figcaption>
-          </figure>
+          <ServiceMap />
         </div>
       </section>
       <section id="your-vibe" className={styles.section}>

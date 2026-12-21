@@ -1,0 +1,46 @@
+.map {
+  margin: 0 auto;
+  width: 100%;
+  max-width: 540px;
+  text-align: center;
+}
+.frame {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  aspect-ratio: 1;
+  background: #e4f2ec;
+}
+.frame .tiles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: transparent;
+}
+.pin, .label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.pin {
+  width: clamp(32px, 4vw, 44px);
+  transform: translate(-50%, -96%);
+  filter: drop-shadow(0 2px 1px #0003);
+}
+.label {
+  transform: translate(-50%, 6px);
+  white-space: nowrap;
+  background: white;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  padding: 5px 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.frame:hover .label, .frame:focus-visible .label { background: var(--yellow); }
+.map figcaption { margin-top: 16px; font-size: 14px; color: #425461; }
+.map figcaption a { display: block; margin-top: 5px; font-size: 12px; text-decoration: underline; }
