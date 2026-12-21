@@ -7,9 +7,25 @@ const interviewUrl = process.env.NEXT_PUBLIC_INTERVIEW_VIDEO_URL || "/Promo Vide
 const poster = "/sites/tyler/interview.jpg";
 
 const storyCards = [
-  { title: "It started at family parties.", text: "Put on a little disco and I’m right back there, watching everybody squeeze onto the same patch of floor." },
-  { title: "I love the requests.", text: "Tell me which song gets your sister out of her chair. That’s the kind of detail I want before I play a party." },
-  { title: "I watch the room.", text: "My favorite moment is when a chorus hits and people turn to sing it to each other. I’ll give them the whole chorus." },
+  {
+    title: "It started as a hobby.",
+    paragraphs: [
+      "When I was 20, I saved up for my first turntable. From then on, I branched out to karaoke & EDM festivals.",
+      "Allowing my inner music nerd to free flow is my true happy place.",
+    ],
+  },
+  {
+    title: "I love the requests.",
+    paragraphs: [
+      "Tell me which song gets your sister to do her dance routine. That’s the kind of detail I want before I play at your party.",
+    ],
+  },
+  {
+    title: "I watch the room.",
+    paragraphs: [
+      "My favorite moment is when you see people react to a song & share the excitement with the entire crowd.",
+    ],
+  },
 ];
 
 export function Interview() {
@@ -62,8 +78,11 @@ export function Interview() {
           <div className={s.storyPanel} inert={!showCards} aria-hidden={!showCards}>
             <h2>From behind the decks.</h2>
             <ul className={s.cards}>
-              {storyCards.map(({ title, text }) => (
-                <li key={title}><h3>{title}</h3><p>{text}</p></li>
+              {storyCards.map(({ title, paragraphs }) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  {paragraphs.map(text => <p key={text}>{text}</p>)}
+                </li>
               ))}
             </ul>
           </div>
