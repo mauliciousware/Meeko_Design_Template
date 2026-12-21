@@ -1,6 +1,11 @@
 "use client";
 import { type FormEvent, useRef, useState } from "react";
 import styles from "./party-extras.module.css";
+const counties = [
+  "Broome", "Cayuga", "Chemung", "Chenango", "Cortland",
+  "Delaware", "Oneida", "Onondaga", "Tioga", "Tompkins",
+];
+
 const questions = [
   {
     title: "What are we celebrating?",
@@ -87,7 +92,7 @@ export function PartyExtras({ availability }: { availability: string }) {
   }
   return (
     <>
-      <section className={`${styles.section} ${styles.area}`}>
+      <section id="service-area" className={`${styles.section} ${styles.area}`}>
         <div className={`site-container ${styles.areaGrid}`}>
           <div>
             <span className={styles.kicker}>GOOD VIBES, ON THE ROAD</span>
@@ -97,12 +102,15 @@ export function PartyExtras({ availability }: { availability: string }) {
               Made for your dance floor.
             </h2>
             <p className={styles.intro}>
-              Bringing the music to celebrations within about two hours of
-              Binghamton, NY.
+              I usually travel up to two hours from Binghamton, NY.
             </p>
+            <h3 className={styles.countyHeading}>Counties I regularly serve</h3>
+            <ul className={styles.counties}>
+              {counties.map((county) => <li key={county}>{county}</li>)}
+            </ul>
             <p>
-              Further afield? Let’s talk. I’m happy to travel beyond the local
-              area for an additional travel charge.
+              Planning a party farther away? I’m happy to travel beyond the
+              local area for an additional fee.
             </p>
             <a className="site-button" href="#your-vibe">
               Tell me where the party is ↗
