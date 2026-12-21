@@ -73,7 +73,7 @@ export function ServiceMap() {
       </a>
       <figcaption>
         <strong>{radiusMiles}-mile radius</strong> · Travel time varies by route.
-        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+        <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
       </figcaption>
     </figure>
   );
