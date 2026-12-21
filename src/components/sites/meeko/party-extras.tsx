@@ -27,7 +27,7 @@ const questions = [
     options: ["Under 50", "50–100", "100–200", "200+", "Still figuring it out"],
   },
 ];
-export function PartyExtras({ availability, hasCalendar }: { availability: string; hasCalendar: boolean }) {
+export function PartyExtras({ availability }: { availability: string }) {
   const [step, setStep] = useState(0),
     [answers, setAnswers] = useState<string[]>(["", "", ""]),
     [date, setDate] = useState(""),
@@ -176,8 +176,8 @@ export function PartyExtras({ availability, hasCalendar }: { availability: strin
           <p className={styles.intro}>
             A few little details to get a great conversation started.
           </p>
-          <a className={`site-button ${styles.checkDate}`} href={availability}>
-            {hasCalendar ? "Check availability" : "Check availability by email"}
+          <a className={`site-button ${styles.checkDate}`} href={availability} target="_blank" rel="noopener noreferrer" aria-label="Check availability in Outlook (opens in a new tab)">
+            Check availability
           </a>
           <div className={styles.wizard}>
             <div

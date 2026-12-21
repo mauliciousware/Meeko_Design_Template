@@ -7,8 +7,8 @@ import { BrandLogo } from "./brand-logo";
 import styles from "./lower-sections.module.css";
 
 const source = "https://www.theknot.com/marketplace/dj-good-vibes-binghamton-ny-2098269";
-const calendar = process.env.OUTLOOK_CALENDAR_URL;
-const availability = calendar || "mailto:djgoodvibesny@outlook.com?subject=Event%20availability&body=Event%20date%3A%20%0AVenue%3A%20";
+const availability = process.env.OUTLOOK_CALENDAR_URL ||
+  "https://outlook.live.com/owa/calendar/00000000-0000-0000-0000-000000000000/55a36834-5a72-46d5-9afc-05e4eee3a4c0/cid-D5491833809BFBEC/index.html";
 const assets = "/sites/meeko/";
 const team = [
   {
@@ -27,7 +27,7 @@ const team = [
 
 function AvailabilityBadge({ footer = false }: { footer?: boolean }) {
   return (
-    <a className={`${styles.availability} ${footer ? styles.footerAvailability : ""}`} href={availability} aria-label={calendar ? "Check event availability" : "Email Tyler about your event date"}>
+    <a className={`${styles.availability} ${footer ? styles.footerAvailability : ""}`} href={availability} target="_blank" rel="noopener noreferrer" aria-label="Check event availability in Outlook (opens in a new tab)">
       <img className={styles.circularText} src="/sites/tyler/availability-text.svg" width="100" height="100" alt="" />
       <img className={styles.envelope} src={`${assets}envelope.svg`} width="28" height="19" alt="" />
     </a>
@@ -74,7 +74,7 @@ export function LowerSections() {
           </div>
         </div>
       </section>
-      <PartyExtras availability={availability} hasCalendar={Boolean(calendar)} />
+      <PartyExtras availability={availability} />
       <footer id="contact" className={styles.footer}>
         <div className={`site-container ${styles.footerInner}`}>
           <AvailabilityBadge footer />
