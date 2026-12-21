@@ -51,6 +51,7 @@
 .projectStack { display:flex; flex-direction:column; gap:40px; }
 .project { display:flex; align-items:center; gap:120px; padding:60px; border:1px solid var(--ink); border-radius:20px; background:white; position:sticky; top:130px; transform:scale(var(--card-scale,1)); transform-origin:top center; }
 .project:nth-child(2) {top:160px} .project:nth-child(3){top:190px} .project:nth-child(4){top:220px} .project:nth-child(5){top:250px}
+.eventNote { flex:none; margin-right:9px; }
 .projectCopy { flex:1; min-width:0; }
 .projectCopy h2 { font-size:38px; line-height:1.175; letter-spacing:-.03em; }
 .category { font-size:15px; text-transform:uppercase; line-height:1.4; font-weight:475; margin-top:15px; }
@@ -192,4 +193,8 @@
       curve to 9% 29% with 17% 56% / 18% 44%,
       curve to 36% 2% with 23% 27% / 32% 17%, close);
   }
+}
+
+@media (max-width: 350px) {
+  .projectCopy a { padding-inline: 16px; }
 }

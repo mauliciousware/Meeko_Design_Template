@@ -17,6 +17,7 @@ const information = [
 const projects = [
   {
     title: "Wedding celebrations", slug: "weddings", category: "Your day, your soundtrack",
+    note: "M13 18a4.5 3.3 -20 1 1-2-2.8V2h2c0 4 8 4 6 12-1-3-3-4-6-5Z",
     text: "From the first song to the last dance, let’s make the music feel like you. Share your favorites and we’ll plan a celebration with your people at its heart.",
     photos: [
       { file: "wedding-1.webp", alt: "Guests dancing under strings of lights" },
@@ -27,6 +28,7 @@ const projects = [
   },
   {
     title: "Private parties", slug: "parties", category: "Birthdays & milestones",
+    note: "M10 18a4 3.2 -20 1 1-2-2.8V5l13-3v13a4 3.2 -20 1 1-2-2.8V7l-9 2Z",
     text: "A birthday, a milestone, or a reason to get everyone together. Bring your favorite people and I’ll bring a set shaped around the occasion.",
     photos: [
       { file: "private-4.webp", alt: "Guests celebrating a 60th birthday" },
@@ -37,6 +39,7 @@ const projects = [
   },
   {
     title: "School dances", slug: "school", category: "Music & positive energy",
+    note: "M12 18a4.3 3.2 -20 1 1-2-2.8V1h2c1 3 8 3 7 10-2-3-4-4-7-5v2c2 2 8 2 7 9-2-3-4-4-7-5Z",
     text: "A room full of friends and a soundtrack to match. Thoughtful planning, quality sound, and music chosen for your crowd make the night feel special.",
     photos: [
       { file: "school-1.webp", alt: "Students dancing in a purple-lit gym" },
@@ -47,6 +50,7 @@ const projects = [
   },
   {
     title: "Community events", slug: "community", category: "Good music, shared moments",
+    note: "M7 19a3 2.6 -20 1 1-2-2.4V5l17-3v14a3 2.6 -20 1 1-2-2.4V6l-5.5 1v10.5a3 2.6 -20 1 1-2-2.4V7.4L7 8.5Z",
     text: "Bring the community together through music. From fundraisers to local celebrations, I help set the scene with sound, lighting, and a personal touch.",
     photos: [
       { file: "community-3.webp", alt: "Tyler at his outdoor DJ booth" },
@@ -57,6 +61,7 @@ const projects = [
   },
   {
     title: "Fundraisers", slug: "fundraisers", category: "Music for your cause",
+    note: "M10 19a4 3 -20 1 1-2-2.7V5l13-3v14a4 3 -20 1 1-2-2.7V10l-9 2ZM10 8v1.8l9-2V5.9Z",
     text: "From the first welcome to the final thank-you, I’ll work with your organizers to fit the music around speakers, raffles, and announcements.",
     photos: [
       { file: "fundraisers-2.webp", alt: "Fundraiser guests in a banquet hall" },
@@ -170,7 +175,17 @@ export function UpperSections() {
       <div className="site-container">
         <div className={styles.sectionIntro}><h2 id="works-title">Good times, your way</h2><p>A personal soundtrack for your <strong>wedding</strong>, <strong>party</strong>, or <strong>celebration</strong>. Let’s make it one to remember.</p></div>
         <div ref={stack} className={styles.projectStack}>{projects.map(project => <article id={project.slug} className={styles.project} key={project.slug}>
-          <div className={styles.projectCopy}><h2>{project.title}</h2><p className={styles.category}>{project.category}</p><p className={styles.description}>{project.text}</p><a className="site-button" href="#your-vibe">Plan Your Event</a></div>
+          <div className={styles.projectCopy}>
+            <h2>{project.title}</h2>
+            <p className={styles.category}>{project.category}</p>
+            <p className={styles.description}>{project.text}</p>
+            <a className="site-button" href="#your-vibe">
+              <svg className={styles.eventNote} width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path d={project.note} fill="currentColor" fillRule="evenodd" />
+              </svg>
+              Plan Your Event
+            </a>
+          </div>
           <div className={styles.deck} data-paused={paused}>
             <a className={styles.projectImage} href="#your-vibe" aria-label={`Plan your event · ${project.title}`}>
               {project.photos.map(photo => (
