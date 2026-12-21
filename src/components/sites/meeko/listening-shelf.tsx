@@ -13,10 +13,12 @@ const sleeves = [
     ["pump-the-jam", "Pump the Jam × Sweet Dreams"],
     ["be-my-lover", "Be My Lover × My Humps"],
     ["twilight-zone", "Twilight Zone × Get This Party Rocking"],
+    ["this-is-your-night", "Sunglasses At Night × This Is Your Night"],
   ] },
   { title: "The last song", tracks: [
     ["celebration", "Rhythm of the Night × Celebration"],
     ["house-three", "House Mix 3"],
+    ["show-me-love", "I Want It That Way × Show Me Love"],
     ["christmas", "All I Want for Xmas Is You · live sax"],
   ] },
 ];
